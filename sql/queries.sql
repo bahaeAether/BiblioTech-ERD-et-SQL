@@ -11,7 +11,6 @@ SELECT * FROM adherent WHERE statut = 'actif';
 SELECT titre, auteur, annee_publication
 FROM ouvrage
 ORDER BY annee_publication DESC
-LIMIT 10;
 
 -- ============================================
 -- 3. RECHERCHER LES ADHERENTS PAR NOM
@@ -138,17 +137,3 @@ WHERE
     pret.date_retour_reelle IS NULL
     AND pret.date_retour_prevue < CURRENT_DATE
 ORDER BY pret.date_retour_prevue;
-
--- ============================================
--- 14. AFFICHER LES OUVRAGES JAMAIS EMPRUNTES
--- ============================================
-
-SELECT ouvrage.id, ouvrage.titre, ouvrage.auteur
-FROM ouvrage
-WHERE
-    NOT EXISTS (
-        SELECT 1
-        FROM pret
-        WHERE
-            pret.ouvrage_id = ouvrage.id
-    );
